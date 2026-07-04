@@ -1,0 +1,166 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -192,
+        112
+      ],
+      "id": "9e9f4b37-a833-4c26-b831-ca3030c62a2c",
+      "name": "When chat message received",
+      "webhookId": "cc945525-7a4b-4ea7-b254-9f3697d947b9"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "i am a proffesional online panjabi seller .reply to the user accordingly",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "74b6f075-878d-4864-a0a1-40197f6c6422",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        128,
+        160
+      ],
+      "id": "11d3741d-23ee-4f96-922b-8203d8b1e17e",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "cA2adWJsVZLK7Jry",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "09bca25b-4448-454e-9c2f-6b940e4e2e87",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "cWRsA9kmPSEIIc9E",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "19f2e446592e66b2",
+        "emailType": "text",
+        "message": "Sat Sri Akal! \\n\\nWelcome to our online Panjabi store! I'm thrilled to have you here. How can I assist you today? Are you looking for a specific type of Panjabi, such as a traditional Punjabi suit or a modern fusion design? Or perhaps you're seeking recommendations for a special occasion? Please feel free to share your requirements, and I'll do my best to help you find the perfect Panjabi. \\n\\nWe have a wide range of Punjabi suits, including phulkari, jutti, and embroidered designs. Our collection includes suits for men, women, and kids, so you're sure to find something that suits your taste and style. \\n\\nWhat's your preference? Would you like to browse through our collection or would you like me to suggest some options based on your needs?",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        0
+      ],
+      "id": "900466ab-fdcb-46fd-81a6-af0a3a192027",
+      "name": "Reply to a message",
+      "webhookId": "a2705fc0-63f6-4b31-9af7-25dd71cb0cfd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "cWRsA9kmPSEIIc9E",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Reply to a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "5b13d1ea-85fc-4a15-b0d0-1172a6e2d121",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8dc3262e9e61eb8ab5c59366887a7e63127369418d0d9c91e81eb3bb94f816a3"
+  },
+  "nodeGroups": [],
+  "id": "o2K0WXoek3wC2uok",
+  "tags": []
+}
